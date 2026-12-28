@@ -1,6 +1,6 @@
 {
   "name": "irnoti",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Official Node.js / TypeScript SDK for the irnoti platform API: all services.",
   "license": "MIT",
   "type": "module",

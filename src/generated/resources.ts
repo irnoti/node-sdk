@@ -62,21 +62,21 @@ export class Sms {
   scheduled<T = any>(): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/sms/scheduled' }, []); }
 
   /**
-   * لغو دستهٔ زمان‌بندی‌شده
+   * لغو دسته زمان‌بندی‌شده
    * `POST /sms/batches/{id}/cancel` · scope `sms.send`
-   * پیام‌های ارسال‌نشدهٔ یک دسته را لغو و هزینهٔ آن‌ها را برمی‌گرداند.
+   * پیام‌های ارسال‌نشده یک دسته را لغو و هزینه آن‌ها را برمی‌گرداند.
    */
   cancelBatch<T = any>(id: string | number): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/sms/batches/{id}/cancel' }, [id]); }
 
   /**
    * توقف ارسال تدریجی
    * `POST /sms/batches/{id}/pause` · scope `sms.send`
-   * آزادسازی نوبت‌های بعدی یک دستهٔ تدریجی را متوقف می‌کند.
+   * آزادسازی نوبت‌های بعدی یک دسته تدریجی را متوقف می‌کند.
    */
   batchPause<T = any>(id: string | number): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/sms/batches/{id}/pause' }, [id]); }
 
   /**
-   * ادامهٔ ارسال تدریجی
+   * ادامه ارسال تدریجی
    * `POST /sms/batches/{id}/resume` · scope `sms.send`
    * ارسال تدریجیِ متوقف‌شده را از سر می‌گیرد.
    */
@@ -171,9 +171,9 @@ export class Phonebook {
   removeGroupMembers<T = any>(id: string | number, params: PhonebookRemoveGroupMembersParams): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/phonebook/groups/{id}/members/remove' }, [id], params); }
 
   /**
-   * همهٔ مخاطبان
+   * همه مخاطبان
    * `GET /phonebook/contacts` · scope `phonebook.read`
-   * همهٔ افراد دفترچه (پیامک، ایمیل، دستگاه‌های اپ، فرم‌ها).
+   * همه افراد دفترچه (پیامک، ایمیل، دستگاه‌های اپ، فرم‌ها).
    */
   listContacts<T = any>(params?: PhonebookListContactsParams): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/phonebook/contacts', q: ['q', 'groupless', 'page', 'pageSize', 'take', 'after'] }, [], params); }
 
@@ -187,7 +187,7 @@ export class Phonebook {
   /**
    * حذف گروهی مخاطبان
    * `POST /phonebook/contacts/delete` · scope `phonebook.write`
-   * چند مخاطب را از همهٔ گروه‌ها، ایمیل و دستگاه‌ها حذف می‌کند.
+   * چند مخاطب را از همه گروه‌ها، ایمیل و دستگاه‌ها حذف می‌کند.
    */
   deleteContacts<T = any>(params: PhonebookDeleteContactsParams): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/phonebook/contacts/delete' }, [], params); }
 
@@ -217,7 +217,7 @@ export class Broker {
   list<T = any>(): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/broker/bots' }, []); }
 
   /**
-   * مشاهدهٔ یک ربات
+   * مشاهده یک ربات
    * `GET /broker/bots/{id}` · scope `broker.read`
    * جزئیات یک ربات شامل لینک و آدرس وب‌هوک ثبت‌شده.
    */
@@ -296,7 +296,7 @@ export class Broker {
   /**
    * انتقال ربات به پروژه
    * `POST /broker/bots/{id}/move` · scope `broker.write`
-   * ربات را به یک پروژهٔ سازمانی منتقل می‌کند.
+   * ربات را به یک پروژه سازمانی منتقل می‌کند.
    */
   move<T = any>(id: string | number, params: BrokerMoveParams): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/broker/bots/{id}/move' }, [id], params); }
 }
@@ -314,7 +314,7 @@ export class Wallet {
   /**
    * تراکنش‌های کیف پول
    * `GET /wallet/transactions` · scope `wallet.read`
-   * تاریخچهٔ تراکنش‌های مالی (شارژ، کسر، بازگشت).
+   * تاریخچه تراکنش‌های مالی (شارژ، کسر، بازگشت).
    */
   transactions<T = any>(params?: WalletTransactionsParams): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/wallet/transactions', q: ['page', 'pageSize'] }, [], params); }
 }
@@ -346,7 +346,7 @@ export class Email {
   /**
    * لغو ایمیل زمان‌بندی‌شده
    * `POST /email/outbound/{id}/cancel` · scope `email.send`
-   * نامهٔ زمان‌بندی‌شدهٔ هنوز ارسال‌نشده را لغو و هزینه را برمی‌گرداند.
+   * نامه زمان‌بندی‌شده هنوز ارسال‌نشده را لغو و هزینه را برمی‌گرداند.
    */
   cancel<T = any>(id: string | number): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/email/outbound/{id}/cancel' }, [id]); }
 
@@ -409,7 +409,7 @@ export class Email {
   /**
    * ساخت صندوق سازمانی
    * `POST /email/mailboxes` · scope `email.manage`
-   * برای دامنهٔ خود صندوق (و زیرمجموعه) بسازید.
+   * برای دامنه خود صندوق (و زیرمجموعه) بسازید.
    */
   createMailbox<T = any>(params: EmailCreateMailboxParams): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/email/mailboxes' }, [], params); }
 
@@ -430,7 +430,7 @@ export class Email {
   /**
    * وضعیت اشتراک و مصرف ایمیل
    * `GET /email/me` · scope `email.read`
-   * اشتراک فعال، سقف‌ها، سهمیهٔ ماهانه، بستهٔ ارسال و موجودی کیف پول برای ایمیل.
+   * اشتراک فعال، سقف‌ها، سهمیه ماهانه، بسته ارسال و موجودی کیف پول برای ایمیل.
    */
   me<T = any>(): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/email/me' }, []); }
 
@@ -458,14 +458,14 @@ export class Email {
   /**
    * تعداد خوانده‌نشده‌ها
    * `GET /email/counts` · scope `email.read`
-   * تعداد نامهٔ خوانده‌نشده به تفکیک پوشه و دسته، به‌همراه ستاره‌دارها و پیش‌نویس‌ها.
+   * تعداد نامه خوانده‌نشده به تفکیک پوشه و دسته، به‌همراه ستاره‌دارها و پیش‌نویس‌ها.
    */
   counts<T = any>(params?: EmailCountsParams): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/email/counts', q: ['mailboxId'] }, [], params); }
 
   /**
-   * رشتهٔ گفتگو
+   * رشته گفتگو
    * `GET /email/threads/{threadId}` · scope `email.read`
-   * همهٔ نامه‌های یک گفتگو به ترتیب زمان.
+   * همه نامه‌های یک گفتگو به ترتیب زمان.
    */
   thread<T = any>(threadId: string | number): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/email/threads/{threadId}' }, [threadId]); }
 
@@ -484,7 +484,7 @@ export class Email {
   checkSender<T = any>(id: string | number): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/email/messages/{id}/check-sender' }, [id]); }
 
   /**
-   * ذخیرهٔ پیش‌نویس
+   * ذخیره پیش‌نویس
    * `POST /email/drafts` · scope `email.manage`
    * پیش‌نویس جدید می‌سازد یا با `id` پیش‌نویس موجود را ویرایش می‌کند.
    */
@@ -493,7 +493,7 @@ export class Email {
   /**
    * خالی‌کردن سطل زباله یا هرزنامه
    * `POST /email/messages/empty` · scope `email.manage`
-   * همهٔ نامه‌های پوشهٔ `trash` یا `spam` را برای همیشه حذف می‌کند.
+   * همه نامه‌های پوشه `trash` یا `spam` را برای همیشه حذف می‌کند.
    */
   emptyFolder<T = any>(params: EmailEmptyFolderParams): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/email/messages/empty' }, [], params); }
 
@@ -507,7 +507,7 @@ export class Email {
   /**
    * فهرست صندوق‌ها
    * `GET /email/mailboxes` · scope `email.read`
-   * صندوق‌های سازمانی و حساب‌های شخصی متصل‌شدهٔ شما، و صندوق‌هایی که به شما تخصیص داده شده است.
+   * صندوق‌های سازمانی و حساب‌های شخصی متصل‌شده شما، و صندوق‌هایی که به شما تخصیص داده شده است.
    */
   listMailboxes<T = any>(): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/email/mailboxes' }, []); }
 
@@ -521,7 +521,7 @@ export class Email {
   /**
    * ویرایش صندوق
    * `PATCH /email/mailboxes/{id}` · scope `email.manage`
-   * نام نمایشی، امضا، پاسخ خودکار، تخصیص به همکار و سهمیهٔ فضا را تغییر می‌دهد.
+   * نام نمایشی، امضا، پاسخ خودکار، تخصیص به همکار و سهمیه فضا را تغییر می‌دهد.
    */
   updateMailbox<T = any>(id: string | number, params?: EmailUpdateMailboxParams): Promise<T> { return this.t.call<T>({ m: 'PATCH', p: '/email/mailboxes/{id}' }, [id], params); }
 
@@ -535,7 +535,7 @@ export class Email {
   /**
    * حذف صندوق
    * `DELETE /email/mailboxes/{id}` · scope `email.manage`
-   * صندوق و همهٔ نامه‌های آن را حذف می‌کند.
+   * صندوق و همه نامه‌های آن را حذف می‌کند.
    */
   deleteMailbox<T = any>(id: string | number): Promise<T> { return this.t.call<T>({ m: 'DELETE', p: '/email/mailboxes/{id}' }, [id]); }
 
@@ -549,14 +549,14 @@ export class Email {
   /**
    * تنظیم Catch-all
    * `PUT /email/domains/{id}/catch-all` · scope `email.manage`
-   * نامهٔ ارسال‌شده به هر نشانی ناموجود دامنه را به یک صندوق می‌رساند.
+   * نامه ارسال‌شده به هر نشانی ناموجود دامنه را به یک صندوق می‌رساند.
    */
   setCatchAll<T = any>(id: string | number, params: EmailSetCatchAllParams): Promise<T> { return this.t.call<T>({ m: 'PUT', p: '/email/domains/{id}/catch-all' }, [id], params); }
 
   /**
    * حذف دامنه
    * `DELETE /email/domains/{id}` · scope `email.manage`
-   * دامنه با همهٔ صندوق‌ها، نام‌های مستعار و نامه‌هایش حذف می‌شود.
+   * دامنه با همه صندوق‌ها، نام‌های مستعار و نامه‌هایش حذف می‌شود.
    */
   deleteDomain<T = any>(id: string | number): Promise<T> { return this.t.call<T>({ m: 'DELETE', p: '/email/domains/{id}' }, [id]); }
 
@@ -619,7 +619,7 @@ export class Email {
   /**
    * خروجی CSV مخاطبین
    * `GET /email/contacts.csv` · scope `email.read`
-   * همهٔ مخاطبین به‌صورت فایل CSV.
+   * همه مخاطبین به‌صورت فایل CSV.
    */
   contactsCsv<T = any>(): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/email/contacts.csv' }, []); }
 
@@ -661,14 +661,14 @@ export class Email {
   /**
    * حذف برچسب
    * `DELETE /email/labels/{id}` · scope `email.manage`
-   * برچسب را از همهٔ نامه‌ها برمی‌دارد.
+   * برچسب را از همه نامه‌ها برمی‌دارد.
    */
   deleteLabel<T = any>(id: string | number): Promise<T> { return this.t.call<T>({ m: 'DELETE', p: '/email/labels/{id}' }, [id]); }
 
   /**
    * فهرست قوانین
    * `GET /email/rules` · scope `email.read`
-   * قوانین خودکار پردازش نامهٔ ورودی.
+   * قوانین خودکار پردازش نامه ورودی.
    */
   listRules<T = any>(): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/email/rules' }, []); }
 
@@ -696,7 +696,7 @@ export class Email {
   /**
    * فهرست قالب‌ها
    * `GET /email/templates` · scope `email.read`
-   * قالب‌های ذخیره‌شدهٔ ارسال.
+   * قالب‌های ذخیره‌شده ارسال.
    */
   listTemplates<T = any>(): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/email/templates' }, []); }
 
@@ -773,7 +773,7 @@ export class Email {
   /**
    * آیکن فرستنده
    * `GET /email/sender-icon/{domain}` · scope `email.read`
-   * تصویر نمادِ دامنهٔ فرستنده برای نمایش در صندوق.
+   * تصویر نمادِ دامنه فرستنده برای نمایش در صندوق.
    */
   senderIcon<T = any>(domain: string | number): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/email/sender-icon/{domain}' }, [domain]); }
 }
@@ -791,14 +791,14 @@ export class Tts {
   /**
    * تبدیل متن به گفتار (POST)
    * `POST /tts/say` · scope `tts.say` · sandbox OK
-   * همان عملیات GET با بدنهٔ JSON؛ برای متن‌های بلند یا وقتی نمی‌خواهید متن در آدرس بیاید.
+   * همان عملیات GET با بدنه JSON؛ برای متن‌های بلند یا وقتی نمی‌خواهید متن در آدرس بیاید.
    */
   sayPost<T = any>(params: TtsSayPostParams): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/tts/say' }, [], params); }
 
   /**
-   * صداها، قالب‌ها و تعرفهٔ TTS
+   * صداها، قالب‌ها و تعرفه TTS
    * `GET /public/tts/info`
-   * فهرست صداها و قالب‌های در دسترس، سقف‌ها و تعرفهٔ پایه؛ بدون کلید.
+   * فهرست صداها و قالب‌های در دسترس، سقف‌ها و تعرفه پایه؛ بدون کلید.
    */
   info<T = any>(): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/public/tts/info' }, []); }
 }
@@ -858,7 +858,7 @@ export class Ai {
   /**
    * تصمیم‌گیری (پرسش نوع‌دار)
    * `POST /ai/decisions` · scope `ai.decide`
-   * به چند پرسش دربارهٔ یک `state` با احتمال جواب می‌دهد؛ بدون متن تولیدی.
+   * به چند پرسش درباره یک `state` با احتمال جواب می‌دهد؛ بدون متن تولیدی.
    */
   decisions<T = any>(params: AiDecisionsParams): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/ai/decisions' }, [], params); }
 
@@ -969,9 +969,9 @@ export class Verify {
   stats<T = any>(): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/verify/stats' }, []); }
 
   /**
-   * اطلاعات صفحهٔ تأیید
+   * اطلاعات صفحه تأیید
    * `GET /verify/{token}`
-   * اطلاعات نمایشی یک نشست تأیید برای صفحهٔ عمومی (بدون کلید).
+   * اطلاعات نمایشی یک نشست تأیید برای صفحه عمومی (بدون کلید).
    */
   publicInfo<T = any>(token: string | number): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/verify/{token}' }, [token]); }
 
@@ -983,7 +983,7 @@ export class Verify {
   publicConfirm<T = any>(token: string | number, params?: VerifyPublicConfirmParams): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/verify/{token}/confirm' }, [token], params); }
 
   /**
-   * ارسال دوبارهٔ کد
+   * ارسال دوباره کد
    * `POST /verify/{token}/resend`
    * کد را دوباره می‌فرستد.
    */
@@ -1001,7 +1001,7 @@ export class Services {
   availability<T = any>(): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/services/availability' }, []); }
 
   /**
-   * تعرفهٔ سرویس‌ها
+   * تعرفه سرویس‌ها
    * `GET /services/prices` · scope `sms.read`
    * قیمت واحد هر محصول برای گروه کاربری شما.
    */
@@ -1017,7 +1017,7 @@ export class Services {
   /**
    * پیام‌های صوتی آماده
    * `GET /services/voicefile/files` · scope `sms.read`
-   * فهرست پیام‌های صوتی آمادهٔ قابل پخش با `fileId` و عنوان.
+   * فهرست پیام‌های صوتی آماده قابل پخش با `fileId` و عنوان.
    */
   voicefiles<T = any>(): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/services/voicefile/files' }, []); }
 
@@ -1089,7 +1089,7 @@ export class Voip {
   constructor(private readonly t: Transport) {}
 
   /**
-   * تعرفهٔ تماس
+   * تعرفه تماس
    * `GET /voip/price` · scope `sms.read`
    * قیمت هر دقیقه تماس برای شما.
    */
@@ -1103,7 +1103,7 @@ export class Voip {
   call<T = any>(params: VoipCallParams): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/voip/calls' }, [], params); }
 
   /**
-   * تاریخچهٔ تماس‌ها
+   * تاریخچه تماس‌ها
    * `GET /voip/calls` · scope `sms.read`
    * تماس‌های ثبت‌شده، با فیلتر پروژه.
    */
@@ -1142,7 +1142,7 @@ export class LinkTracker {
   holdouts<T = any>(): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/link-tracker/holdouts' }, []); }
 
   /**
-   * تعیین فوری برندهٔ آزمون
+   * تعیین فوری برنده آزمون
    * `POST /link-tracker/holdouts/{id}/send-now` · scope `sms.send`
    * برنده را همین حالا انتخاب و برای مخاطبان نگه‌داشته‌شده ارسال می‌کند.
    */
@@ -1169,7 +1169,7 @@ export class NumberBanks {
   /**
    * فهرست بانک‌های شماره
    * `GET /number-banks` · scope `sms.read`
-   * بانک‌های شمارهٔ در دسترس برای ارسال هدفمند به مخاطبان خارج از دفترچهٔ شما.
+   * بانک‌های شماره در دسترس برای ارسال هدفمند به مخاطبان خارج از دفترچه شما.
    */
   list<T = any>(): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/number-banks' }, []); }
 
@@ -1181,16 +1181,16 @@ export class NumberBanks {
   facets<T = any>(id: string | number): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/number-banks/{id}/facets' }, [id]); }
 
   /**
-   * برآورد هزینهٔ ارسال از بانک
+   * برآورد هزینه ارسال از بانک
    * `POST /number-banks/quote` · scope `sms.read`
-   * هزینهٔ ارسال به `count` شمارهٔ فیلترشده را بدون ارسال محاسبه می‌کند.
+   * هزینه ارسال به `count` شماره فیلترشده را بدون ارسال محاسبه می‌کند.
    */
   quote<T = any>(params: NumberBanksQuoteParams): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/number-banks/quote' }, [], params); }
 
   /**
    * ارسال به شماره‌های بانک
    * `POST /number-banks/send` · scope `sms.send`
-   * پیام را برای `count` شمارهٔ فیلترشده از بانک می‌فرستد؛ کارمزد بانک و هزینهٔ پیامک با هم کسر می‌شود.
+   * پیام را برای `count` شماره فیلترشده از بانک می‌فرستد؛ کارمزد بانک و هزینه پیامک با هم کسر می‌شود.
    */
   send<T = any>(params: NumberBanksSendParams): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/number-banks/send' }, [], params); }
 }
@@ -1201,19 +1201,19 @@ export class ProjectSms {
   /**
    * ارسال پیامک پروژه
    * `POST /project-sms/send` · scope `project.sms.send`
-   * ارسال از بستهٔ پیامک پروژه (نه کیف پول شخصی).
+   * ارسال از بسته پیامک پروژه (نه کیف پول شخصی).
    */
   send<T = any>(params: ProjectSmsSendParams): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/project-sms/send' }, [], params); }
 
   /**
    * ارسال پترن پروژه
    * `POST /project-sms/pattern` · scope `project.sms.send`
-   * ارسال پیام الگو‌محور (مثل OTP) از بستهٔ پروژه.
+   * ارسال پیام الگو‌محور (مثل OTP) از بسته پروژه.
    */
   pattern<T = any>(params: ProjectSmsPatternParams): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/project-sms/pattern' }, [], params); }
 
   /**
-   * برآورد هزینهٔ پیامک پروژه
+   * برآورد هزینه پیامک پروژه
    * `POST /project-sms/quote` · scope `project.sms.read`
    * هزینه و تعداد بخش‌ها را بدون ارسال حساب می‌کند.
    */
@@ -1222,14 +1222,14 @@ export class ProjectSms {
   /**
    * پیام‌های پروژه
    * `GET /project-sms/messages` · scope `project.sms.read`
-   * تاریخچهٔ پیامک‌های ارسالی پروژه، جدیدترین اول.
+   * تاریخچه پیامک‌های ارسالی پروژه، جدیدترین اول.
    */
   messages<T = any>(params?: ProjectSmsMessagesParams): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/project-sms/messages', q: ['projectId', 'take', 'before'] }, [], params); }
 
   /**
-   * مصرف بستهٔ پروژه
+   * مصرف بسته پروژه
    * `GET /project-sms/usage` · scope `project.sms.read`
-   * باقی‌ماندهٔ بسته و مصرف پروژه.
+   * باقی‌مانده بسته و مصرف پروژه.
    */
   usage<T = any>(params?: ProjectSmsUsageParams): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/project-sms/usage', q: ['projectId'] }, [], params); }
 }
@@ -1275,7 +1275,7 @@ export class Bots {
   /**
    * پیام‌های ارسالی ربات
    * `GET /botbuilder/bots/{id}/messages` · scope `bot.read`
-   * تاریخچهٔ پیام‌هایی که ربات فرستاده.
+   * تاریخچه پیام‌هایی که ربات فرستاده.
    */
   messages<T = any>(id: string | number, params?: BotsMessagesParams): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/botbuilder/bots/{id}/messages', q: ['take', 'before'] }, [id], params); }
 
@@ -1347,7 +1347,7 @@ export class Push {
   updateApp<T = any>(id: string | number, params?: PushUpdateAppParams): Promise<T> { return this.t.call<T>({ m: 'PATCH', p: '/sdk-apps/{id}' }, [id], params); }
 
   /**
-   * جایگزینی اعتبارنامهٔ Firebase
+   * جایگزینی اعتبارنامه Firebase
    * `PUT /sdk-apps/{id}/credential` · scope `broker.write`
    * حساب سرویس Firebase را عوض می‌کند.
    */
@@ -1363,7 +1363,7 @@ export class Push {
   /**
    * انتقال اپ به پروژه
    * `POST /sdk-apps/{id}/move` · scope `broker.write`
-   * اپ را به یک پروژهٔ سازمانی می‌برد.
+   * اپ را به یک پروژه سازمانی می‌برد.
    */
   moveApp<T = any>(id: string | number, params: PushMoveAppParams): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/sdk-apps/{id}/move' }, [id], params); }
 
@@ -1398,7 +1398,7 @@ export class Push {
   /**
    * جست‌وجوی مخاطب برای اتصال
    * `GET /sdk-apps/{id}/contacts` · scope `broker.write`
-   * مخاطبان دفترچهٔ مالک را بر اساس موبایل/ایمیل/نام می‌یابد.
+   * مخاطبان دفترچه مالک را بر اساس موبایل/ایمیل/نام می‌یابد.
    */
   contactLookup<T = any>(id: string | number, params?: PushContactLookupParams): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/sdk-apps/{id}/contacts', q: ['q'] }, [id], params); }
 
@@ -1419,7 +1419,7 @@ export class Push {
   /**
    * ارسال پوش
    * `POST /sdk-apps/{id}/send` · scope `broker.write`
-   * پوش را به همهٔ دستگاه‌ها، یک موضوع، شناسه‌ها، موبایل‌ها، گروه دفترچه یا یک بخش‌بندی می‌فرستد.
+   * پوش را به همه دستگاه‌ها، یک موضوع، شناسه‌ها، موبایل‌ها، گروه دفترچه یا یک بخش‌بندی می‌فرستد.
    */
   send<T = any>(id: string | number, params: PushSendParams): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/sdk-apps/{id}/send' }, [id], params); }
 
@@ -1433,28 +1433,28 @@ export class Push {
   /**
    * پوش‌های ارسالی
    * `GET /sdk-apps/{id}/messages` · scope `broker.read`
-   * تاریخچهٔ پوش‌ها با وضعیت و شمارنده‌ها.
+   * تاریخچه پوش‌ها با وضعیت و شمارنده‌ها.
    */
   listMessages<T = any>(id: string | number, params?: PushListMessagesParams): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/sdk-apps/{id}/messages', q: ['page', 'pageSize'] }, [id], params); }
 
   /**
    * آمار یک پوش
    * `GET /sdk-apps/{id}/messages/{messageId}/stats` · scope `broker.read`
-   * تحویل، باز شدن و کلیک و ریز هر نسخهٔ A/B.
+   * تحویل، باز شدن و کلیک و ریز هر نسخه A/B.
    */
   messageStats<T = any>(id: string | number, messageId: string | number): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/sdk-apps/{id}/messages/{messageId}/stats' }, [id, messageId]); }
 
   /**
    * خروجی CSV پوش‌ها
    * `GET /sdk-apps/{id}/messages/export.csv` · scope `broker.read`
-   * همهٔ پوش‌های اپ را به‌صورت فایل CSV می‌دهد.
+   * همه پوش‌های اپ را به‌صورت فایل CSV می‌دهد.
    */
   messagesCsv<T = any>(id: string | number): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/sdk-apps/{id}/messages/export.csv' }, [id]); }
 
   /**
    * تحلیل اپ
    * `GET /sdk-apps/{id}/analytics` · scope `broker.read`
-   * شمار دستگاه فعال، ارسال، تحویل و باز شدن در بازهٔ روزهای اخیر.
+   * شمار دستگاه فعال، ارسال، تحویل و باز شدن در بازه روزهای اخیر.
    */
   analytics<T = any>(id: string | number, params?: PushAnalyticsParams): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/sdk-apps/{id}/analytics', q: ['days'] }, [id], params); }
 
@@ -1770,7 +1770,7 @@ export class VoipSip {
   /**
    * تغییر داخلیِ حساب
    * `PATCH /voip/sip-accounts/{id}` · scope `sms.send`
-   * شمارهٔ داخلی حساب را عوض یا پاک (`null`) می‌کند.
+   * شماره داخلی حساب را عوض یا پاک (`null`) می‌کند.
    */
   update<T = any>(id: string | number, params: VoipSipUpdateParams): Promise<T> { return this.t.call<T>({ m: 'PATCH', p: '/voip/sip-accounts/{id}' }, [id], params); }
 
@@ -1784,7 +1784,7 @@ export class VoipSip {
   /**
    * دریافت اطلاعات ورود
    * `POST /voip/sip-accounts/{id}/credentials` · scope `sms.send`
-   * اعتبارنامهٔ ورود حساب را نشان می‌دهد.
+   * اعتبارنامه ورود حساب را نشان می‌دهد.
    */
   credentials<T = any>(id: string | number): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/voip/sip-accounts/{id}/credentials' }, [id]); }
 
@@ -1911,7 +1911,7 @@ export class VoipCampaign {
   /**
    * نتایج کمپین
    * `GET /voip/campaigns/{id}/results` · scope `sms.read`
-   * خلاصهٔ نتایج و توزیع پاسخ‌های نظرسنجی.
+   * خلاصه نتایج و توزیع پاسخ‌های نظرسنجی.
    */
   results<T = any>(id: string | number): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/voip/campaigns/{id}/results' }, [id]); }
 
@@ -1932,7 +1932,7 @@ export class VoipCampaign {
   /**
    * لغو کمپین
    * `POST /voip/campaigns/{id}/cancel` · scope `sms.send`
-   * کمپین را پایان می‌دهد و هزینهٔ باقی‌مانده را برمی‌گرداند.
+   * کمپین را پایان می‌دهد و هزینه باقی‌مانده را برمی‌گرداند.
    */
   cancel<T = any>(id: string | number): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/voip/campaigns/{id}/cancel' }, [id]); }
 
@@ -1951,7 +1951,7 @@ export class VoipCampaign {
   listVoiceConfirm<T = any>(): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/voice-confirm' }, []); }
 
   /**
-   * نتیجهٔ تأیید تلفنی
+   * نتیجه تأیید تلفنی
    * `GET /voice-confirm/{id}` · scope `sms.read`
    * وضعیت و پاسخ مخاطب.
    */
@@ -1960,7 +1960,7 @@ export class VoipCampaign {
   /**
    * صداهای کد تأیید صوتی
    * `GET /voip/otp-voices` · scope `sms.read`
-   * فهرست صداهای آمادهٔ OTP صوتی.
+   * فهرست صداهای آماده OTP صوتی.
    */
   otpVoices<T = any>(): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/voip/otp-voices' }, []); }
 }
@@ -2008,7 +2008,7 @@ export class VoipReports {
   constructor(private readonly t: Transport) {}
 
   /**
-   * خلاصهٔ تماس‌ها
+   * خلاصه تماس‌ها
    * `GET /voip/reports/summary` · scope `sms.read`
    * شمار و مدت تماس‌ها در بازه.
    */
@@ -2050,9 +2050,9 @@ export class VoipReports {
   removeBlock<T = any>(id: string | number): Promise<T> { return this.t.call<T>({ m: 'DELETE', p: '/voip/blocklist/{id}' }, [id]); }
 
   /**
-   * تعرفهٔ VoIP حساب من
+   * تعرفه VoIP حساب من
    * `GET /voip/pricing` · scope `sms.read`
-   * طرح، قیمت ماهانهٔ سرور و وضعیت پرداخت VoIP شما.
+   * طرح، قیمت ماهانه سرور و وضعیت پرداخت VoIP شما.
    */
   pricingMine<T = any>(): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/voip/pricing' }, []); }
 }
@@ -2063,7 +2063,7 @@ export class VoipFlow {
   /**
    * بوم‌های مسیر تماس
    * `GET /voip/flows` · scope `sms.read`
-   * بوم ذخیره‌شدهٔ هر شماره و وضعیت انتشارش.
+   * بوم ذخیره‌شده هر شماره و وضعیت انتشارش.
    */
   list<T = any>(): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/voip/flows' }, []); }
 
@@ -2075,7 +2075,7 @@ export class VoipFlow {
   get<T = any>(numberId: string | number): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/voip/flows/{numberId}' }, [numberId]); }
 
   /**
-   * ذخیرهٔ پیش‌نویس بوم
+   * ذخیره پیش‌نویس بوم
    * `PUT /voip/flows/{numberId}` · scope `sms.send`
    * نمودار را ذخیره می‌کند (منتشر نمی‌کند).
    */
@@ -2084,14 +2084,14 @@ export class VoipFlow {
   /**
    * حذف بوم
    * `DELETE /voip/flows/{numberId}` · scope `sms.send`
-   * بوم و نسخهٔ منتشرشده را حذف می‌کند.
+   * بوم و نسخه منتشرشده را حذف می‌کند.
    */
   delete<T = any>(numberId: string | number): Promise<T> { return this.t.call<T>({ m: 'DELETE', p: '/voip/flows/{numberId}' }, [numberId]); }
 
   /**
    * انتشار بوم
    * `POST /voip/flows/{numberId}/publish` · scope `sms.send`
-   * نمودار را به مسیر زندهٔ شماره کامپایل می‌کند.
+   * نمودار را به مسیر زنده شماره کامپایل می‌کند.
    */
   publish<T = any>(numberId: string | number, params?: VoipFlowPublishParams): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/voip/flows/{numberId}/publish' }, [numberId], params); }
 
@@ -2209,28 +2209,28 @@ export class VoipWorkspaces {
   list<T = any>(): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/voip/workspaces' }, []); }
 
   /**
-   * ساخت پروژهٔ VoIP
+   * ساخت پروژه VoIP
    * `POST /voip/workspaces` · scope `sms.send`
-   * پروژهٔ تازه با یکی از چهار حالت می‌سازد.
+   * پروژه تازه با یکی از چهار حالت می‌سازد.
    */
   create<T = any>(params: VoipWorkspacesCreateParams): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/voip/workspaces' }, [], params); }
 
   /**
-   * جزئیات پروژهٔ VoIP
+   * جزئیات پروژه VoIP
    * `GET /voip/workspaces/{id}` · scope `sms.read`
    * شماره‌ها، ترانک‌ها، سرور و وضعیت آمادگی پروژه.
    */
   get<T = any>(id: string | number): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/voip/workspaces/{id}' }, [id]); }
 
   /**
-   * تغییر نام پروژهٔ VoIP
+   * تغییر نام پروژه VoIP
    * `PATCH /voip/workspaces/{id}` · scope `sms.send`
    * نام پروژه را عوض می‌کند.
    */
   rename<T = any>(id: string | number, params: VoipWorkspacesRenameParams): Promise<T> { return this.t.call<T>({ m: 'PATCH', p: '/voip/workspaces/{id}' }, [id], params); }
 
   /**
-   * حذف پروژهٔ VoIP
+   * حذف پروژه VoIP
    * `DELETE /voip/workspaces/{id}` · scope `sms.send`
    * پروژه را حذف می‌کند (پاسخ ۲۰۴، بدون بدنه).
    */
@@ -2251,16 +2251,16 @@ export class VoipWorkspaces {
   getServer<T = any>(id: string | number): Promise<T> { return this.t.call<T>({ m: 'GET', p: '/voip/workspaces/{id}/server' }, [id]); }
 
   /**
-   * ذخیرهٔ تنظیم سرور
+   * ذخیره تنظیم سرور
    * `PUT /voip/workspaces/{id}/server` · scope `sms.send`
    * دامنه، آدرس و پورت‌های SIP، آدرس‌های پشتیبان و سقف کانال سانترال را ذخیره می‌کند.
    */
   putServer<T = any>(id: string | number, params?: VoipWorkspacesPutServerParams): Promise<T> { return this.t.call<T>({ m: 'PUT', p: '/voip/workspaces/{id}/server' }, [id], params); }
 
   /**
-   * اتصال شمارهٔ خریداری‌شده
+   * اتصال شماره خریداری‌شده
    * `POST /voip/workspaces/{id}/numbers` · scope `sms.send`
-   * شمارهٔ خریداری‌شده را به پروژه وصل می‌کند.
+   * شماره خریداری‌شده را به پروژه وصل می‌کند.
    */
   attachNumber<T = any>(id: string | number, params: VoipWorkspacesAttachNumberParams): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/voip/workspaces/{id}/numbers' }, [id], params); }
 
@@ -2286,9 +2286,9 @@ export class VoipWorkspaces {
   createTrunk<T = any>(id: string | number, params: VoipWorkspacesCreateTrunkParams): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/voip/workspaces/{id}/trunks' }, [id], params); }
 
   /**
-   * ساخت ترانک روی شمارهٔ ما
+   * ساخت ترانک روی شماره ما
    * `POST /voip/workspaces/{id}/trunks/platform` · scope `sms.send`
-   * برای شمارهٔ خریداری‌شده، ترانک پلتفرم می‌سازد تا سانترال شما با آن تماس بگیرد.
+   * برای شماره خریداری‌شده، ترانک پلتفرم می‌سازد تا سانترال شما با آن تماس بگیرد.
    */
   trunkPlatform<T = any>(id: string | number, params: VoipWorkspacesTrunkPlatformParams): Promise<T> { return this.t.call<T>({ m: 'POST', p: '/voip/workspaces/{id}/trunks/platform' }, [id], params); }
 

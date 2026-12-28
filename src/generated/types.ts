@@ -23,9 +23,9 @@ export interface SmsSendParams {
   text: string;
   /** زمان ارسال در آینده (حداقل ۱ دقیقه و حداکثر ۶۰ روز بعد). هزینه همان لحظه رزرو می‌شود و پیام در زمان مقرر ارسال می‌گردد؛ تا پیش از آن با `POST /sms/batches/{batchId}/cancel` قابل لغو است. فهرست: `GET /sms/scheduled`. */
   scheduledAt?: string | Date;
-  /** ارسال تدریجی: در هر `intervalMinutes` دقیقه (۱ تا ۱۴۴۰)، `chunkSize` پیام (۱ تا ۱۰٬۰۰۰) آزاد می‌شود. هزینهٔ کل از ابتدا رزرو می‌شود؛ توقف/ادامه/لغو: `POST /sms/batches/{batchId}/pause|resume|cancel` (لغو، فقط باقی‌مانده را بازمی‌گرداند). با `scheduledAt` قابل ترکیب است. */
+  /** ارسال تدریجی: در هر `intervalMinutes` دقیقه (۱ تا ۱۴۴۰)، `chunkSize` پیام (۱ تا ۱۰٬۰۰۰) آزاد می‌شود. هزینه کل از ابتدا رزرو می‌شود؛ توقف/ادامه/لغو: `POST /sms/batches/{batchId}/pause|resume|cancel` (لغو، فقط باقی‌مانده را بازمی‌گرداند). با `scheduledAt` قابل ترکیب است. */
   gradual?: { chunkSize: number; intervalMinutes: number };
-  /** اگر پیام نهایتاً نرسید (پرووایدر رد کرد یا گزارش «تحویل نشد» آمد)، یک بار با ارسال تضمین‌شده (SOS) از خطوط SOS و با تعرفهٔ SOS دوباره فرستاده شود. پیش‌فرض false. */
+  /** اگر پیام نهایتاً نرسید (پرووایدر رد کرد یا گزارش «تحویل نشد» آمد)، یک بار با ارسال تضمین‌شده (SOS) از خطوط SOS و با تعرفه SOS دوباره فرستاده شود. پیش‌فرض false. */
   sosFallback?: boolean;
   /** کلید یکتا (حداکثر ۱۰۰ نویسه). ارسال دوباره با همان کلید، پیام تکراری نمی‌سازد و نتیجه قبلی را برمی‌گرداند. */
   idempotencyKey?: string;
@@ -89,13 +89,13 @@ export interface PhonebookUpdateGroupParams {
 export interface PhonebookListGroupContactsParams {
   /** عبارت جست‌وجو. */
   q?: string;
-  /** شمارهٔ صفحه. */
+  /** شماره صفحه. */
   page?: number;
-  /** اندازهٔ صفحه. */
+  /** اندازه صفحه. */
   pageSize?: number;
   /** تعداد (حالت مکان‌نما). */
   take?: number;
-  /** شناسهٔ آخرین ردیف صفحهٔ قبل. */
+  /** شناسه آخرین ردیف صفحه قبل. */
   after?: string;
 }
 
@@ -107,35 +107,35 @@ export interface PhonebookImportContactsParams {
 
 /** افزودن مخاطب موجود به گروه */
 export interface PhonebookAddGroupMembersParams {
-  /** شناسهٔ مخاطبین. */
+  /** شناسه مخاطبین. */
   contactIds: string[];
 }
 
 /** خروج چند مخاطب از گروه */
 export interface PhonebookRemoveGroupMembersParams {
-  /** شناسهٔ مخاطبین. */
+  /** شناسه مخاطبین. */
   contactIds: string[];
 }
 
-/** همهٔ مخاطبان */
+/** همه مخاطبان */
 export interface PhonebookListContactsParams {
   /** عبارت جست‌وجو. */
   q?: string;
   /** `1` یا `true` برای مخاطبان بدون گروه. */
   groupless?: string;
-  /** شمارهٔ صفحه. */
+  /** شماره صفحه. */
   page?: number;
-  /** اندازهٔ صفحه. */
+  /** اندازه صفحه. */
   pageSize?: number;
   /** تعداد (حالت مکان‌نما). */
   take?: number;
-  /** شناسهٔ آخرین ردیف. */
+  /** شناسه آخرین ردیف. */
   after?: string;
 }
 
 /** ساخت مخاطب */
 export interface PhonebookCreateContactParams {
-  /** شمارهٔ موبایل. */
+  /** شماره موبایل. */
   mobile?: string;
   /** ایمیل. */
   email?: string;
@@ -161,7 +161,7 @@ export interface PhonebookCreateContactParams {
 
 /** حذف گروهی مخاطبان */
 export interface PhonebookDeleteContactsParams {
-  /** شناسهٔ مخاطبین. */
+  /** شناسه مخاطبین. */
   contactIds: string[];
 }
 
@@ -211,7 +211,7 @@ export interface BrokerRequestParams {
 
 /** دریافت درخواست‌ها (Polling) */
 export interface BrokerGetUpdatesParams {
-  /** شناسهٔ اولین آپدیت موردنظر. */
+  /** شناسه اولین آپدیت موردنظر. */
   offset?: number;
   /** ۱ تا ۱۰۰ (پیش‌فرض ۱۰۰). */
   limit?: number;
@@ -235,21 +235,21 @@ export interface BrokerSetWebhookParams {
 
 /** انتقال ربات به پروژه */
 export interface BrokerMoveParams {
-  /** شناسهٔ پروژهٔ مقصد. */
+  /** شناسه پروژه مقصد. */
   projectId: string;
 }
 
 /** تراکنش‌های کیف پول */
 export interface WalletTransactionsParams {
-  /** شمارهٔ صفحه. */
+  /** شماره صفحه. */
   page?: number;
-  /** اندازهٔ صفحه. */
+  /** اندازه صفحه. */
   pageSize?: number;
 }
 
 /** ارسال ایمیل */
 export interface EmailSendParams {
-  /** نشانی فرستنده (صندوق شما یا دامنهٔ تأییدشده). */
+  /** نشانی فرستنده (صندوق شما یا دامنه تأییدشده). */
   from: string;
   /** نام نمایشی فرستنده. */
   fromName?: string;
@@ -289,7 +289,7 @@ export interface EmailListOutboundParams {
   source?: string;
   /** جستجو در موضوع و فرستنده. */
   q?: string;
-  /** شناسه برای صفحهٔ بعد. */
+  /** شناسه برای صفحه بعد. */
   before?: string;
   /** تا ۲۰۰ (پیش‌فرض ۵۰). */
   limit?: number;
@@ -321,13 +321,13 @@ export interface EmailOtpWaitParams {
 
 /** فهرست نامه‌های دریافتی */
 export interface EmailListMessagesParams {
-  /** یک صندوق (پیش‌فرض: همهٔ صندوق‌ها). */
+  /** یک صندوق (پیش‌فرض: همه صندوق‌ها). */
   mailboxId?: string;
   /** پیش‌فرض `inbox`. */
   folder?: string;
-  /** دستهٔ صندوق ورودی. */
+  /** دسته صندوق ورودی. */
   category?: string;
-  /** جستجو در همهٔ پوشه‌ها. */
+  /** جستجو در همه پوشه‌ها. */
   q?: string;
   /** فقط خوانده‌نشده. */
   unread?: boolean;
@@ -335,7 +335,7 @@ export interface EmailListMessagesParams {
   starred?: boolean;
   /** فقط با پیوست. */
   hasAttachment?: boolean;
-  /** صفحهٔ بعد. */
+  /** صفحه بعد. */
   before?: string;
   /** تا ۱۰۰. */
   limit?: number;
@@ -369,7 +369,7 @@ export interface EmailAddDomainParams {
 
 /** ساخت صندوق سازمانی */
 export interface EmailCreateMailboxParams {
-  /** شناسهٔ دامنه. */
+  /** شناسه دامنه. */
   domainId: string;
   /** بخش قبل از @. */
   local: string;
@@ -441,9 +441,9 @@ export interface EmailCheckParams {
   listUnsubscribe?: boolean;
 }
 
-/** ذخیرهٔ پیش‌نویس */
+/** ذخیره پیش‌نویس */
 export interface EmailSaveDraftParams {
-  /** شناسهٔ پیش‌نویس برای ویرایش. */
+  /** شناسه پیش‌نویس برای ویرایش. */
   id?: string;
   /** صندوق مبدا. */
   mailboxId: string;
@@ -483,9 +483,9 @@ export interface EmailUpdateMailboxParams {
   signature?: string | null;
   /** `{enabled, subject, body, until?}`. */
   autoReply?: Record<string, unknown> | null;
-  /** شناسهٔ همکاری که صندوق به او تخصیص می‌یابد. */
+  /** شناسه همکاری که صندوق به او تخصیص می‌یابد. */
   assigneeUserId?: string | null;
-  /** سهمیهٔ فضا (۵۰ تا ۱٬۰۰۰٬۰۰۰ مگابایت). */
+  /** سهمیه فضا (۵۰ تا ۱٬۰۰۰٬۰۰۰ مگابایت). */
   quotaMb?: number;
   /** دسترسی به وب‌میل. */
   portalEnabled?: boolean;
@@ -541,7 +541,7 @@ export interface EmailAddContactParams {
   note?: string;
   /** گروه‌ها (حداکثر ۱۰). */
   groups?: string[];
-  /** مسدود؛ نامهٔ این فرستنده به هرزنامه می‌رود. */
+  /** مسدود؛ نامه این فرستنده به هرزنامه می‌رود. */
   isBlocked?: boolean;
 }
 
@@ -559,7 +559,7 @@ export interface EmailUpdateContactParams {
   note?: string;
   /** گروه‌ها (حداکثر ۱۰). */
   groups?: string[];
-  /** مسدود؛ نامهٔ این فرستنده به هرزنامه می‌رود. */
+  /** مسدود؛ نامه این فرستنده به هرزنامه می‌رود. */
   isBlocked?: boolean;
 }
 
@@ -597,7 +597,7 @@ export interface EmailAddRuleParams {
   name: string;
   /** فقط یک صندوق؛ null یعنی همه. */
   mailboxId?: string | null;
-  /** true یعنی همهٔ شرط‌ها (و)، false یعنی هرکدام (یا). پیش‌فرض true. */
+  /** true یعنی همه شرط‌ها (و)، false یعنی هرکدام (یا). پیش‌فرض true. */
   matchAll?: boolean;
   /** `{field, op, value?}`؛ field: from، to، subject، body، hasAttachment، category؛ op: contains، equals، startsWith، endsWith، not_contains، is_true (حداکثر ۱۰). */
   conditions: Record<string, unknown>[];
@@ -615,7 +615,7 @@ export interface EmailUpdateRuleParams {
   name?: string;
   /** فقط یک صندوق؛ null یعنی همه. */
   mailboxId?: string | null;
-  /** true یعنی همهٔ شرط‌ها (و)، false یعنی هرکدام (یا). پیش‌فرض true. */
+  /** true یعنی همه شرط‌ها (و)، false یعنی هرکدام (یا). پیش‌فرض true. */
   matchAll?: boolean;
   /** `{field, op, value?}`؛ field: from، to، subject، body، hasAttachment، category؛ op: contains، equals، startsWith، endsWith، not_contains، is_true (حداکثر ۱۰). */
   conditions?: Record<string, unknown>[];
@@ -637,7 +637,7 @@ export interface EmailRemoveSuppressionParams {
 export interface EmailAddOtpRelayParams {
   /** کانال مقصد. */
   channel: string;
-  /** شمارهٔ موبایل یا شناسهٔ گفتگو. */
+  /** شماره موبایل یا شناسه گفتگو. */
   target: string;
   /** فقط این صندوق. */
   mailbox?: string;
@@ -663,11 +663,11 @@ export interface EmailToggleOtpRelayParams {
 export interface TtsGetSayParams {
   /** متن فارسی؛ حداکثر ۱۵۰۰ حرف (تنظیم سامانه؛ در آزمایش رایگان کوتاه‌تر). */
   text: string;
-  /** شناسهٔ صدا مثل char_teacher_lady؛ فهرست در GET /public/tts/info. پیش‌فرض: صدای پیش‌فرض سامانه. */
+  /** شناسه صدا مثل char_teacher_lady؛ فهرست در GET /public/tts/info. پیش‌فرض: صدای پیش‌فرض سامانه. */
   voice?: string;
   /** wav8k (پیش‌فرض)، wav16k، sln، ulaw یا alaw. */
   format?: string;
-  /** کلید API با دامنهٔ tts.say (به‌جای هدر Authorization، برای سانترال‌ها). */
+  /** کلید API با دامنه tts.say (به‌جای هدر Authorization، برای سانترال‌ها). */
   key?: string;
 }
 
@@ -675,7 +675,7 @@ export interface TtsGetSayParams {
 export interface TtsSayPostParams {
   /** متن فارسی. */
   text: string;
-  /** شناسهٔ صدا. */
+  /** شناسه صدا. */
   voice?: string;
   /** wav8k، wav16k، sln، ulaw یا alaw. */
   format?: string;
@@ -683,17 +683,17 @@ export interface TtsSayPostParams {
 
 /** گفتگو با مدل (Chat Completions) */
 export interface AiChatParams {
-  /** کد مدل از `GET /ai/models` (حداکثر ۶۰ نویسه). */
-  model: string;
+  /** کد مدل از `GET /ai/models` (حداکثر ۶۰ نویسه). اگر نفرستید، مدل پیش‌فرض پلتفرم استفاده می‌شود و نام آن در `model` پاسخ می‌آید. */
+  model?: string;
   /** پیام‌ها؛ `role` یکی از `system`، `user`، `assistant`. */
   messages: { role: string; content: unknown }[];
   /** سقف توکن خروجی (۱ تا ۲۰۰٬۰۰۰). */
   max_tokens?: number;
   /** خلاقیت، ۰ تا ۲. */
   temperature?: number;
-  /** نمونه‌گیری هستهٔ احتمال، بیشتر از ۰ و حداکثر ۱. */
+  /** نمونه‌گیری هسته احتمال، بیشتر از ۰ و حداکثر ۱. */
   top_p?: number;
-  /** تا ۴ رشتهٔ توقف. */
+  /** تا ۴ رشته توقف. */
   stop?: string | string[];
   /** پاسخ جریانی SSE. */
   stream?: boolean;
@@ -703,7 +703,7 @@ export interface AiChatParams {
 export interface AiImagesParams {
   /** توضیح تصویر (حداکثر ۴۰۰۰ نویسه). */
   prompt: string;
-  /** کد مدل (فقط اگر گروه شما اجازهٔ انتخاب دارد). */
+  /** کد مدل (فقط اگر گروه شما اجازه انتخاب دارد). */
   model?: string;
   /** تعداد تصویر (۱ تا ۴، پیش‌فرض ۱). */
   n?: number;
@@ -745,11 +745,11 @@ export interface AiTranscriptionsParams {
 
 /** تصمیم‌گیری (پرسش نوع‌دار) */
 export interface AiDecisionsParams {
-  /** موضوعی که دربارهٔ آن پرسیده می‌شود. */
+  /** موضوعی که درباره آن پرسیده می‌شود. */
   state: string | Record<string, unknown> | unknown[];
   /** شناسه (حروف انگلیسی/عدد، حداکثر ۴۰ نویسه) ← پرسش؛ هر پرسش: `type`، `instructions` و `criteria`. */
   questions: Record<string, unknown>;
-  /** کد مدل (فقط اگر گروه شما اجازهٔ انتخاب دارد). */
+  /** کد مدل (فقط اگر گروه شما اجازه انتخاب دارد). */
   model?: string;
 }
 
@@ -759,9 +759,9 @@ export interface AiRerankParams {
   query: string;
   /** اسناد (۱ تا ۱۰۰ مورد). */
   documents: string[];
-  /** فقط n نتیجهٔ برتر؛ پیش‌فرض همه. */
+  /** فقط n نتیجه برتر؛ پیش‌فرض همه. */
   top_n?: number;
-  /** کد مدل (فقط اگر گروه شما اجازهٔ انتخاب دارد). */
+  /** کد مدل (فقط اگر گروه شما اجازه انتخاب دارد). */
   model?: string;
 }
 
@@ -771,7 +771,7 @@ export interface AiAudioParams {
   prompt: string;
   /** طول تقریبی به ثانیه (۱ تا ۳۰۰، پیش‌فرض ۱۰). */
   durationSec?: number;
-  /** کد مدل (فقط اگر گروه شما اجازهٔ انتخاب دارد). */
+  /** کد مدل (فقط اگر گروه شما اجازه انتخاب دارد). */
   model?: string;
 }
 
@@ -785,13 +785,13 @@ export interface VideoCreateParams {
   model?: string;
   /** چیزهایی که نباید در ویدئو باشد (حداکثر ۱۰۰۰ نویسه). */
   negativePrompt?: string;
-  /** شناسهٔ تصویر آپلودشده برای ساخت ویدئو از روی تصویر. */
+  /** شناسه تصویر آپلودشده برای ساخت ویدئو از روی تصویر. */
   imageMediaId?: string;
   /** نسبت تصویر؛ پیش‌فرض `16:9`. */
   aspect?: '16:9' | '9:16' | '1:1';
   /** کیفیت؛ پیش‌فرض `720p`. */
   resolution?: '720p' | '1080p';
-  /** بذر تصادفی برای نتیجهٔ تکرارپذیر. */
+  /** بذر تصادفی برای نتیجه تکرارپذیر. */
   seed?: number;
   /** کلید یکتا (حداکثر ۱۰۰ نویسه) برای جلوگیری از ثبت دوباره. */
   idempotencyKey?: string;
@@ -799,9 +799,9 @@ export interface VideoCreateParams {
 
 /** فهرست ویدئوها */
 export interface VideoListParams {
-  /** شمارهٔ صفحه، پیش‌فرض ۱. */
+  /** شماره صفحه، پیش‌فرض ۱. */
   page?: number;
-  /** اندازهٔ صفحه، پیش‌فرض ۲۰. */
+  /** اندازه صفحه، پیش‌فرض ۲۰. */
   pageSize?: number;
 }
 
@@ -811,11 +811,11 @@ export interface VerifyCreateParams {
   to?: string;
   /** مقصد از طریق بات پیام‌رسان. */
   bot?: { id: string | number; ref: string };
-  /** شناسهٔ خط ارسال، یا `sandbox`. */
+  /** شناسه خط ارسال، یا `sandbox`. */
   lineId?: string | number;
   /** ارسال به‌صورت پوش با بازگشت به پیامک؛ نیازمند `to`. */
   push?: { appId: string | number; fallbackSms?: boolean | Record<string, unknown> };
-  /** شیوهٔ تأیید. */
+  /** شیوه تأیید. */
   mode?: 'code' | 'link' | 'both';
   /** طول کد، ۴ تا ۸. */
   length?: number;
@@ -827,7 +827,7 @@ export interface VerifyCreateParams {
   redirectUrl?: string;
   /** آدرس وب‌هوک نتیجه. */
   callbackUrl?: string;
-  /** شناسهٔ دلخواه شما (حداکثر ۱۰۰ نویسه). */
+  /** شناسه دلخواه شما (حداکثر ۱۰۰ نویسه). */
   clientRef?: string;
   /** نام برند در صفحه و پیام. */
   brandName?: string;
@@ -869,11 +869,11 @@ export interface ServicesCreateParams {
 
 /** برقراری تماس (Click-to-Call) */
 export interface VoipCallParams {
-  /** شمارهٔ اول (۱۰ تا ۱۵ رقم). */
+  /** شماره اول (۱۰ تا ۱۵ رقم). */
   from: string;
-  /** شمارهٔ مقصد. */
+  /** شماره مقصد. */
   to: string;
-  /** شمارهٔ نمایشی از خطوط خودتان. */
+  /** شماره نمایشی از خطوط خودتان. */
   callerId?: string;
   /** پروژه. */
   projectId?: string;
@@ -883,7 +883,7 @@ export interface VoipCallParams {
   recordConsent?: boolean;
 }
 
-/** تاریخچهٔ تماس‌ها */
+/** تاریخچه تماس‌ها */
 export interface VoipCallsParams {
   /** فقط یک پروژه. */
   projectId?: string;
@@ -891,15 +891,15 @@ export interface VoipCallsParams {
 
 /** ارسال با لینک کوتاه ردیابی‌شده */
 export interface LinkTrackerSendParams {
-  /** شناسهٔ خط فرستنده. */
+  /** شناسه خط فرستنده. */
   lineId?: string | number;
   /** متن پیام (حداکثر ۹۰۰ نویسه) با `{link}`. */
   text: string;
   /** نشانی مقصد (http/https، حداکثر ۵۰۰ نویسه). */
   url: string;
-  /** تا ۲ نسخهٔ دیگرِ متن برای آزمون A/B. */
+  /** تا ۲ نسخه دیگرِ متن برای آزمون A/B. */
   variants?: string[];
-  /** درصد مخاطبانِ نگه‌داشته برای ارسال برندهٔ آزمون (۱۰ تا ۷۰). */
+  /** درصد مخاطبانِ نگه‌داشته برای ارسال برنده آزمون (۱۰ تا ۷۰). */
   holdoutPercent?: number;
   /** پس از چند دقیقه برنده تعیین شود (۱۵ تا ۱۰٬۰۸۰). */
   decideAfterMinutes?: number;
@@ -909,13 +909,13 @@ export interface LinkTrackerSendParams {
   groupIds?: string[];
 }
 
-/** برآورد هزینهٔ ارسال از بانک */
+/** برآورد هزینه ارسال از بانک */
 export interface NumberBanksQuoteParams {
-  /** شناسهٔ بانک. */
+  /** شناسه بانک. */
   bankId: string;
-  /** تعداد شمارهٔ هدف. */
+  /** تعداد شماره هدف. */
   count: number;
-  /** `{ operator?: mci|irancell|rightel|other, province?, city?, tag? }`؛ همهٔ شروط با هم اعمال می‌شود. */
+  /** `{ operator?: mci|irancell|rightel|other, province?, city?, tag? }`؛ همه شروط با هم اعمال می‌شود. */
   filters?: Record<string, unknown>;
   /** خط فرستنده. */
   lineId?: string | number;
@@ -925,23 +925,23 @@ export interface NumberBanksQuoteParams {
 
 /** ارسال به شماره‌های بانک */
 export interface NumberBanksSendParams {
-  /** شناسهٔ بانک. */
+  /** شناسه بانک. */
   bankId: string;
-  /** تعداد شمارهٔ هدف. */
+  /** تعداد شماره هدف. */
   count: number;
-  /** `{ operator?: mci|irancell|rightel|other, province?, city?, tag? }`؛ همهٔ شروط با هم اعمال می‌شود. */
+  /** `{ operator?: mci|irancell|rightel|other, province?, city?, tag? }`؛ همه شروط با هم اعمال می‌شود. */
   filters?: Record<string, unknown>;
   /** خط فرستنده. */
   lineId?: string | number;
   /** متن پیام. */
   text: string;
-  /** کلید یکتا (حداکثر ۱۰۰ نویسه). ارسال دوباره با همان کلید، کار تکراری نمی‌سازد و نتیجهٔ قبلی را برمی‌گرداند. */
+  /** کلید یکتا (حداکثر ۱۰۰ نویسه). ارسال دوباره با همان کلید، کار تکراری نمی‌سازد و نتیجه قبلی را برمی‌گرداند. */
   idempotencyKey?: string;
 }
 
 /** ارسال پیامک پروژه */
 export interface ProjectSmsSendParams {
-  /** شناسهٔ پروژه. کلید پروژه به یک پروژه بسته است و نیازی به این فیلد ندارد؛ کلید شخصی و توکن پنل باید آن را بدهند. */
+  /** شناسه پروژه. کلید پروژه به یک پروژه بسته است و نیازی به این فیلد ندارد؛ کلید شخصی و توکن پنل باید آن را بدهند. */
   projectId?: string;
   /** خط فرستنده؛ اگر نیاید، خط پیش‌فرض پروژه. */
   lineId?: string | number;
@@ -949,27 +949,27 @@ export interface ProjectSmsSendParams {
   to: string[];
   /** متن پیام. */
   text: string;
-  /** کلید یکتا (حداکثر ۱۰۰ نویسه). ارسال دوباره با همان کلید، کار تکراری نمی‌سازد و نتیجهٔ قبلی را برمی‌گرداند. */
+  /** کلید یکتا (حداکثر ۱۰۰ نویسه). ارسال دوباره با همان کلید، کار تکراری نمی‌سازد و نتیجه قبلی را برمی‌گرداند. */
   idempotencyKey?: string;
 }
 
 /** ارسال پترن پروژه */
 export interface ProjectSmsPatternParams {
-  /** شناسهٔ پروژه. کلید پروژه به یک پروژه بسته است و نیازی به این فیلد ندارد؛ کلید شخصی و توکن پنل باید آن را بدهند. */
+  /** شناسه پروژه. کلید پروژه به یک پروژه بسته است و نیازی به این فیلد ندارد؛ کلید شخصی و توکن پنل باید آن را بدهند. */
   projectId?: string;
   /** کد پترن. */
   code: string;
-  /** شمارهٔ گیرنده. */
+  /** شماره گیرنده. */
   to: string;
   /** مقدار متغیرهای قالب، مثلاً `{ "code": "123456" }`. */
   params?: Record<string, unknown>;
-  /** کلید یکتا (حداکثر ۱۰۰ نویسه). ارسال دوباره با همان کلید، کار تکراری نمی‌سازد و نتیجهٔ قبلی را برمی‌گرداند. */
+  /** کلید یکتا (حداکثر ۱۰۰ نویسه). ارسال دوباره با همان کلید، کار تکراری نمی‌سازد و نتیجه قبلی را برمی‌گرداند. */
   idempotencyKey?: string;
 }
 
-/** برآورد هزینهٔ پیامک پروژه */
+/** برآورد هزینه پیامک پروژه */
 export interface ProjectSmsQuoteParams {
-  /** شناسهٔ پروژه. کلید پروژه به یک پروژه بسته است و نیازی به این فیلد ندارد؛ کلید شخصی و توکن پنل باید آن را بدهند. */
+  /** شناسه پروژه. کلید پروژه به یک پروژه بسته است و نیازی به این فیلد ندارد؛ کلید شخصی و توکن پنل باید آن را بدهند. */
   projectId?: string;
   /** خط فرستنده. */
   lineId?: string | number;
@@ -981,17 +981,17 @@ export interface ProjectSmsQuoteParams {
 
 /** پیام‌های پروژه */
 export interface ProjectSmsMessagesParams {
-  /** شناسهٔ پروژه. کلید پروژه به یک پروژه بسته است و نیازی به این فیلد ندارد؛ کلید شخصی و توکن پنل باید آن را بدهند. */
+  /** شناسه پروژه. کلید پروژه به یک پروژه بسته است و نیازی به این فیلد ندارد؛ کلید شخصی و توکن پنل باید آن را بدهند. */
   projectId?: string;
   /** تعداد (۱ تا ۲۰۰). */
   take?: number;
-  /** فقط پیام‌های با شناسهٔ کوچک‌تر. */
+  /** فقط پیام‌های با شناسه کوچک‌تر. */
   before?: string;
 }
 
-/** مصرف بستهٔ پروژه */
+/** مصرف بسته پروژه */
 export interface ProjectSmsUsageParams {
-  /** شناسهٔ پروژه. کلید پروژه به یک پروژه بسته است و نیازی به این فیلد ندارد؛ کلید شخصی و توکن پنل باید آن را بدهند. */
+  /** شناسه پروژه. کلید پروژه به یک پروژه بسته است و نیازی به این فیلد ندارد؛ کلید شخصی و توکن پنل باید آن را بدهند. */
   projectId?: string;
 }
 
@@ -1037,23 +1037,23 @@ export interface BotsShopOrdersParams {
 
 /** ارسال پیام از ربات */
 export interface BotsSendParams {
-  /** مخاطب؛ دقیقاً یکی از `chatId`، `ref` (برچسب لینک عضویت)، `phone` (شمارهٔ ثبت‌شده در ربات) یا `all: true` (همهٔ مشترکین). */
+  /** مخاطب؛ دقیقاً یکی از `chatId`، `ref` (برچسب لینک عضویت)، `phone` (شماره ثبت‌شده در ربات) یا `all: true` (همه مشترکین). */
   to: Record<string, unknown>;
   /** `{ text?, parseMode?: HTML|Markdown, buttons?, media?: {type, url}, silent? }`؛ متن یا رسانه الزامی است (متن ≤۴۰۰۰ نویسه، کپشن ≤۱۰۰۰). دکمه‌ها آرایه‌ای از ردیف‌ها (هر ردیف ۱ تا ۴ دکمه با `url` یا `callback`)، و نشانی رسانه باید https باشد. */
   message: Record<string, unknown>;
-  /** کلید یکتا (حداکثر ۱۰۰ نویسه). ارسال دوباره با همان کلید، کار تکراری نمی‌سازد و نتیجهٔ قبلی را برمی‌گرداند. */
+  /** کلید یکتا (حداکثر ۱۰۰ نویسه). ارسال دوباره با همان کلید، کار تکراری نمی‌سازد و نتیجه قبلی را برمی‌گرداند. */
   idempotencyKey?: string;
 }
 
 /** ارسال کد تأیید از ربات */
 export interface BotsOtpParams {
-  /** مخاطب؛ دقیقاً یکی از `chatId`، `ref` (برچسب لینک عضویت)، `phone` (شمارهٔ ثبت‌شده در ربات) یا `all: true` (همهٔ مشترکین). */
+  /** مخاطب؛ دقیقاً یکی از `chatId`، `ref` (برچسب لینک عضویت)، `phone` (شماره ثبت‌شده در ربات) یا `all: true` (همه مشترکین). */
   to: Record<string, unknown>;
   /** تعداد ارقام (۴ تا ۸). */
   length?: number;
   /** متن پیام شامل `{code}`. */
   template?: string;
-  /** کلید یکتا (حداکثر ۱۰۰ نویسه). ارسال دوباره با همان کلید، کار تکراری نمی‌سازد و نتیجهٔ قبلی را برمی‌گرداند. */
+  /** کلید یکتا (حداکثر ۱۰۰ نویسه). ارسال دوباره با همان کلید، کار تکراری نمی‌سازد و نتیجه قبلی را برمی‌گرداند. */
   idempotencyKey?: string;
 }
 
@@ -1069,13 +1069,13 @@ export interface PushCreateAppParams {
   name: string;
   /** فایل حساب سرویس Firebase. */
   serviceAccount: Record<string, unknown> | string;
-  /** پروژهٔ سازمانی. */
+  /** پروژه سازمانی. */
   projectId?: string;
   /** توضیح (≤۲۵۵). */
   description?: string;
   /** نشانی لوگو (http/https). */
   logo?: string;
-  /** زیرمجموعهٔ `android`، `ios`، `web`. */
+  /** زیرمجموعه `android`، `ios`، `web`. */
   platforms?: string[];
 }
 
@@ -1091,7 +1091,7 @@ export interface PushUpdateAppParams {
   platforms?: string[];
 }
 
-/** جایگزینی اعتبارنامهٔ Firebase */
+/** جایگزینی اعتبارنامه Firebase */
 export interface PushAppCredentialParams {
   /** فایل حساب سرویس. */
   serviceAccount: Record<string, unknown> | string;
@@ -1099,7 +1099,7 @@ export interface PushAppCredentialParams {
 
 /** انتقال اپ به پروژه */
 export interface PushMoveAppParams {
-  /** پروژهٔ مقصد. */
+  /** پروژه مقصد. */
   projectId: string;
 }
 
@@ -1109,7 +1109,7 @@ export interface PushListDevicesParams {
   page?: number;
   /** اندازه (۱ تا ۱۰۰، پیش‌فرض ۲۵). */
   pageSize?: number;
-  /** شناسهٔ کاربر در سامانهٔ شما. */
+  /** شناسه کاربر در سامانه شما. */
   externalId?: string;
   /** وضعیت دستگاه. */
   status?: string;
@@ -1127,7 +1127,7 @@ export interface PushContactLookupParams {
 
 /** اتصال دستگاه به مخاطب */
 export interface PushDeviceLinkParams {
-  /** شناسهٔ مخاطب موجود. */
+  /** شناسه مخاطب موجود. */
   contactId?: string;
   /** مشخصات مخاطب جدید/به‌روزشده. */
   contact?: Record<string, unknown>;
@@ -1143,7 +1143,7 @@ export interface PushSendParams {
   sendAt?: string | Date;
   /** `{ time: "HH:MM" }` ارسال با ساعت محلی هر دستگاه؛ همراه `sendAt` نمی‌آید. */
   sendLocal?: Record<string, unknown>;
-  /** `{ from, to }` (HH:MM) بازهٔ سکوت؛ ممکن است از نیمه‌شب بگذرد. */
+  /** `{ from, to }` (HH:MM) بازه سکوت؛ ممکن است از نیمه‌شب بگذرد. */
   quietHours?: Record<string, unknown>;
   /** تا ۳ نسخه: `{ message, percent }`؛ جمع درصدها ≤۹۹. */
   variants?: Record<string, unknown>[];
@@ -1173,11 +1173,11 @@ export interface PushInsightsParams {
 
 /** تنظیم APNs مستقیم */
 export interface PushSetApnsParams {
-  /** شناسهٔ کلید (۱۰ نویسهٔ بزرگ/رقم). */
+  /** شناسه کلید (۱۰ نویسه بزرگ/رقم). */
   keyId: string;
-  /** شناسهٔ تیم (۱۰ نویسه). */
+  /** شناسه تیم (۱۰ نویسه). */
   teamId: string;
-  /** شناسهٔ بسته. */
+  /** شناسه بسته. */
   bundleId: string;
   /** محتوای فایل `.p8`. */
   key: string;
@@ -1203,7 +1203,7 @@ export interface PushCreateAutomationParams {
   cancelOnEvent?: string;
   /** تأخیر تا ارسال. */
   delaySeconds?: number;
-  /** حداقل فاصلهٔ دو ارسال برای یک دستگاه (ساعت، حداکثر ۲۱۶۰). */
+  /** حداقل فاصله دو ارسال برای یک دستگاه (ساعت، حداکثر ۲۱۶۰). */
   capHours?: number;
   /** محتوای پوش. */
   message: Record<string, unknown>;
@@ -1263,7 +1263,7 @@ export interface PushCreateFeedParams {
   name: string;
   /** نشانی فید (۸ تا ۵۰۰ نویسه). */
   url: string;
-  /** بازهٔ بررسی (۱۵ تا ۱۴۴۰، پیش‌فرض ۶۰). */
+  /** بازه بررسی (۱۵ تا ۱۴۴۰، پیش‌فرض ۶۰). */
   intervalMinutes?: number;
   /** سقف مطلب در هر بررسی (۱ تا ۵، پیش‌فرض ۳). */
   maxPerRun?: number;
@@ -1273,7 +1273,7 @@ export interface PushCreateFeedParams {
 
 /** ویرایش فید */
 export interface PushUpdateFeedParams {
-  /** بازهٔ بررسی. */
+  /** بازه بررسی. */
   intervalMinutes?: number;
   /** `active` یا `paused`. */
   status?: string;
@@ -1365,7 +1365,7 @@ export interface VoipRoutingUpdateTimeConditionParams {
 
 /** ساخت داخلی */
 export interface VoipRoutingCreateExtensionParams {
-  /** شمارهٔ داخلی (۲ تا ۸ رقم). */
+  /** شماره داخلی (۲ تا ۸ رقم). */
   number: string;
   /** نام (≤۸۰). */
   name: string;
@@ -1379,7 +1379,7 @@ export interface VoipRoutingCreateExtensionParams {
 
 /** ویرایش داخلی */
 export interface VoipRoutingUpdateExtensionParams {
-  /** شمارهٔ داخلی (۲ تا ۸ رقم). */
+  /** شماره داخلی (۲ تا ۸ رقم). */
   number: string;
   /** نام (≤۸۰). */
   name: string;
@@ -1429,7 +1429,7 @@ export interface VoipLiveTransferParams {
 
 /** شنود سرپرست */
 export interface VoipLiveSpyParams {
-  /** شمارهٔ سرپرست. */
+  /** شماره سرپرست. */
   supervisor: string;
   /** `listen` (پیش‌فرض)، `whisper` یا `barge`. */
   mode?: string;
@@ -1441,7 +1441,7 @@ export interface VoipLiveCreateConferenceParams {
   name: string;
   /** شماره‌ها (حداکثر ۲۰). */
   participants?: string[];
-  /** شمارهٔ نمایشی. */
+  /** شماره نمایشی. */
   callerId?: string;
 }
 
@@ -1449,7 +1449,7 @@ export interface VoipLiveCreateConferenceParams {
 export interface VoipLiveAddParticipantParams {
   /** شماره. */
   number: string;
-  /** شمارهٔ نمایشی. */
+  /** شماره نمایشی. */
   callerId?: string;
 }
 
@@ -1465,9 +1465,9 @@ export interface VoipCampaignCreateParams {
   numbers?: string[];
   /** گروه دفترچه. یکی از `numbers` یا `contactGroupId` الزامی است. */
   contactGroupId?: string;
-  /** شمارهٔ نمایشی. */
+  /** شماره نمایشی. */
   callerId?: string;
-  /** بازهٔ مجاز تماس (ساعت روز). */
+  /** بازه مجاز تماس (ساعت روز). */
   window?: Record<string, unknown>;
   /** تماس هم‌زمان (پیش‌فرض ۳). */
   concurrency?: number;
@@ -1475,7 +1475,7 @@ export interface VoipCampaignCreateParams {
   cps?: number;
   /** تعداد تلاش (پیش‌فرض ۲). */
   maxAttempts?: number;
-  /** فاصلهٔ تلاش دوباره (دقیقه، پیش‌فرض ۳۰). */
+  /** فاصله تلاش دوباره (دقیقه، پیش‌فرض ۳۰). */
   retryDelayMin?: number;
 }
 
@@ -1489,7 +1489,7 @@ export interface VoipCampaignTargetsParams {
 
 /** تأیید تلفنی */
 export interface VoipCampaignCreateVoiceConfirmParams {
-  /** شمارهٔ مخاطب. */
+  /** شماره مخاطب. */
   to: string;
   /** `code` (کاربر کد را تایپ کند) یا `choice` (انتخاب با کلید). */
   mode: string;
@@ -1515,7 +1515,7 @@ export interface VoipRecordsListParams {
   unheard?: string;
 }
 
-/** خلاصهٔ تماس‌ها */
+/** خلاصه تماس‌ها */
 export interface VoipReportsSummaryParams {
   /** آغاز بازه. */
   from: string | Date;
@@ -1569,7 +1569,7 @@ export interface VoipReportsAddBlockParams {
   reason?: string;
 }
 
-/** ذخیرهٔ پیش‌نویس بوم */
+/** ذخیره پیش‌نویس بوم */
 export interface VoipFlowSaveParams {
   /** نمودار بوم: `nodes` و `edges` (ساختار در راهنمای «بوم تماس»). */
   graph: Record<string, unknown>;
@@ -1593,7 +1593,7 @@ export interface VoipFlowSimulateParams {
   at?: string | Date;
   /** کلیدهای فشرده‌شده به ترتیب. */
   keys?: string[];
-  /** شناسهٔ گره‌های بی‌پاسخ. */
+  /** شناسه گره‌های بی‌پاسخ. */
   unanswered?: string[];
 }
 
@@ -1651,7 +1651,7 @@ export interface VoipNotifyUpdateDialActionParams {
   enabled?: boolean;
 }
 
-/** ساخت پروژهٔ VoIP */
+/** ساخت پروژه VoIP */
 export interface VoipWorkspacesCreateParams {
   /** نام پروژه (حداکثر ۸۰ نویسه). */
   name: string;
@@ -1659,15 +1659,15 @@ export interface VoipWorkspacesCreateParams {
   mode: string;
 }
 
-/** تغییر نام پروژهٔ VoIP */
+/** تغییر نام پروژه VoIP */
 export interface VoipWorkspacesRenameParams {
   /** نام تازه (حداکثر ۸۰ نویسه). */
   name: string;
 }
 
-/** ذخیرهٔ تنظیم سرور */
+/** ذخیره تنظیم سرور */
 export interface VoipWorkspacesPutServerParams {
-  /** دامنهٔ SIP. */
+  /** دامنه SIP. */
   sipDomain?: string;
   /** آدرس اصلی سرور. */
   sipHost?: string;
@@ -1685,9 +1685,9 @@ export interface VoipWorkspacesPutServerParams {
   maxChannels?: number;
 }
 
-/** اتصال شمارهٔ خریداری‌شده */
+/** اتصال شماره خریداری‌شده */
 export interface VoipWorkspacesAttachNumberParams {
-  /** شناسهٔ شمارهٔ خریداری‌شده. */
+  /** شناسه شماره خریداری‌شده. */
   numberId: string;
 }
 
@@ -1723,9 +1723,9 @@ export interface VoipWorkspacesCreateTrunkParams {
   isDefault?: boolean;
 }
 
-/** ساخت ترانک روی شمارهٔ ما */
+/** ساخت ترانک روی شماره ما */
 export interface VoipWorkspacesTrunkPlatformParams {
-  /** شناسهٔ شماره. */
+  /** شناسه شماره. */
   numberId: string;
   /** نام ترانک. */
   name?: string;

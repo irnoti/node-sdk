@@ -122,3 +122,23 @@ test('webhook verification', () => {
   assert.equal(parseWebhook(body, sign(body), secret).event, 'message.delivered');
   assert.throws(() => parseWebhook(body, 'garbage', secret), /Invalid irnoti webhook signature/);
 });
+
+const limited = (after: string) => new Response('{}', { status: 429, headers: { 'content-type': 'application/json', 'retry-after': after } });
+
+test('a short 429 is waited out, even for a send without a key', async () => {
+  const { calls, irnoti } = make([limited('0'), json({ batchId: '9' })]);
+  assert.equal((await irnoti.sms.send({ to: '0912', text: 'x' })).batchId, '9');
+  assert.equal(calls.length, 2);
+});
+
+test('a 429 asking for a long wait is returned at once', async () => {
+  const { calls, irnoti } = make([limited('3600'), json({})]);
+  await assert.rejects(irnoti.wallet.get(), (e: unknown) => e instanceof IrnotiApiError && e.status === 429);
+  assert.equal(calls.length, 1);
+});
+
+test('a key does not make an endpoint that ignores it retryable', async () => {
+  const { calls, irnoti } = make([json({ message: 'boom' }, 503), json({})]);
+  await assert.rejects(irnoti.request('POST', '/phonebook/groups', { headers: { 'Idempotency-Key': 'k1' } }));
+  assert.equal(calls.length, 1);
+});
